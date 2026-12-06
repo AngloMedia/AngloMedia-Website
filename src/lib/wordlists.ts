@@ -44,7 +44,7 @@ export const wordLists: WordList[] = [
     date: "2026-12-04",
     summary:
       "Chips, money and power. The words you need to follow K. Barrett Bilali's opinion piece on Nvidia, Israel and Washington.",
-    articleUrl: "",
+    articleUrl: "https://kbarrettbilali.substack.com/p/nvidia-is-an-israeli-company-almost",
     words: [
       // Technology
       {
