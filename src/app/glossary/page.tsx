@@ -4,9 +4,9 @@ import { ButtonLink, Eyebrow, PageHero, Rule } from "@/components/ui";
 import { wordLists } from "@/lib/wordlists";
 
 export const metadata: Metadata = {
-  title: "Word Lists",
+  title: "Glossary",
   description:
-    "Learn English with K. Barrett Bilali's articles. Each word list explains the key words in one article in plain English, with examples and a practice mode.",
+    "Learn English with K. Barrett Bilali's articles. Each glossary explains the key words in one article in plain English, with examples and a practice mode.",
 };
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -17,34 +17,34 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 });
 
 const steps = [
-  "Read the word list before the article.",
+  "Read the glossary before the article.",
   "Use Practice mode to test yourself.",
   "Read the article and find each word in context.",
   "Come back and practice again a few days later.",
 ];
 
-export default function WordsPage() {
+export default function GlossaryPage() {
   const lists = [...wordLists].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <>
       <PageHero
         eyebrow="Learn English"
-        title="Word lists for English learners"
-        intro="Every article comes with a list of its key words, explained in simple English with real examples from the text. Read, practice, then read the article."
+        title="Glossaries for English learners"
+        intro="Every article comes with a glossary of its key words, explained in simple English with real examples from the text. Read, practice, then read the article."
       />
 
       <section className="mx-auto max-w-6xl px-6 py-24">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr]">
           <div>
-            <Eyebrow>Word lists</Eyebrow>
+            <Eyebrow>Glossaries</Eyebrow>
             <h2 className="mt-4 font-serif text-4xl font-semibold">Choose an article</h2>
             <Rule />
             <div className="grid gap-6">
               {lists.map((list) => (
                 <Link
                   key={list.slug}
-                  href={`/words/${list.slug}`}
+                  href={`/glossary/${list.slug}`}
                   className="group block border border-navy/15 bg-mist p-8 transition-colors hover:border-red"
                 >
                   <p className="text-xs uppercase tracking-[0.2em] text-red">
@@ -60,7 +60,7 @@ export default function WordsPage() {
           </div>
 
           <aside className="bg-navy p-8 text-white md:self-start">
-            <p className="text-xs uppercase tracking-[0.2em] text-white/70">How to use the lists</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-white/70">How to use a glossary</p>
             <ol className="mt-5 grid gap-4">
               {steps.map((step, i) => (
                 <li key={step} className="grid grid-cols-[auto_1fr] gap-3">

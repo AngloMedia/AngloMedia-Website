@@ -8,17 +8,17 @@ export async function generateStaticParams() {
   return wordLists.map((list) => ({ slug: list.slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/words/[slug]">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/glossary/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const list = getWordList(slug);
   if (!list) return {};
   return {
-    title: `Word list: ${list.title}`,
+    title: `Glossary: ${list.title}`,
     description: list.summary,
   };
 }
 
-export default async function WordListPage(props: PageProps<"/words/[slug]">) {
+export default async function GlossaryEntryPage(props: PageProps<"/glossary/[slug]">) {
   const { slug } = await props.params;
   const list = getWordList(slug);
   if (!list) notFound();
@@ -27,7 +27,7 @@ export default async function WordListPage(props: PageProps<"/words/[slug]">) {
 
   return (
     <>
-      <PageHero eyebrow="Word list" title={list.title} intro={list.summary} />
+      <PageHero eyebrow="Glossary" title={list.title} intro={list.summary} />
 
       <section className="mx-auto max-w-6xl px-6 py-20">
         <WordStudy words={list.words} categories={used} />
@@ -57,8 +57,8 @@ export default async function WordListPage(props: PageProps<"/words/[slug]">) {
         ) : (
           <ButtonLink href="/blog">Read the articles</ButtonLink>
         )}
-        <ButtonLink href="/words" variant="outline">
-          All word lists
+        <ButtonLink href="/glossary" variant="outline">
+          All glossaries
         </ButtonLink>
       </section>
     </>

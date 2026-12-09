@@ -1,6 +1,6 @@
-// Word lists for English learners, one per Substack article.
+// Glossaries for English learners, one per Substack article.
 // To add a new list, copy an entry in `wordLists` below and change its text.
-// `slug` becomes the web address: anglomedia.ma/words/<slug>
+// `slug` becomes the web address: anglomedia.ma/glossary/<slug>
 
 export type Category = "Technology" | "Business and money" | "Government and law" | "Everyday English";
 
@@ -428,6 +428,16 @@ export const wordLists: WordList[] = [
     ],
   },
 ];
+
+// Article address without query or trailing slash, for matching feed links.
+function articleKey(url: string) {
+  return url.split(/[?#]/)[0].replace(/\/$/, "");
+}
+
+// The glossary for a Substack article, if there is one.
+export function getGlossaryForArticle(url: string) {
+  return wordLists.find((list) => list.articleUrl && articleKey(list.articleUrl) === articleKey(url));
+}
 
 export function getWordList(slug: string) {
   return wordLists.find((list) => list.slug === slug);

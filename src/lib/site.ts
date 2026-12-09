@@ -21,7 +21,6 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/training", label: "Training" },
   ...(site.substack ? [{ href: "/blog", label: "Blog" }] : []),
-  { href: "/words", label: "Word Lists" },
   { href: "/contact", label: "Contact" },
 ];
 

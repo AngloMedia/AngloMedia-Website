@@ -4,6 +4,7 @@ import { PostList } from "@/components/PostList";
 import { ButtonLink, PageHero } from "@/components/ui";
 import { site } from "@/lib/site";
 import { getSubstackPosts } from "@/lib/substack";
+import { wordLists } from "@/lib/wordlists";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -31,23 +32,41 @@ export default async function BlogPage() {
             Substack.
           </p>
         )}
-        <Link
-          href="/words"
-          className="group mt-16 grid gap-4 bg-navy p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-10"
-        >
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-white/70">For English learners</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-white">
-              Learn the words before you read
-            </h2>
-            <p className="mt-3 max-w-2xl text-white/85">
-              Each article has a word list with simple meanings, real examples and a practice mode.
-            </p>
+        {wordLists.length > 0 && (
+          <div className="mt-16 grid gap-8 bg-navy p-8 text-white md:grid-cols-[1fr_1fr] md:p-10">
+            <div>
+              <p className="text-xs uppercase tracking-[0.2em] text-white/70">For English learners</p>
+              <h2 className="mt-3 font-serif text-3xl font-semibold text-white">
+                Glossary: learn the words before you read
+              </h2>
+              <p className="mt-3 text-white/85">
+                Each article has a glossary with simple meanings, real examples and a practice mode.
+              </p>
+            </div>
+            <ul className="grid content-center gap-4">
+              {[...wordLists]
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map((list) => (
+                  <li key={list.slug}>
+                    <Link
+                      href={`/glossary/${list.slug}`}
+                      className="block border-b border-white/25 pb-3 font-serif text-xl text-white hover:underline"
+                    >
+                      {list.title} →
+                    </Link>
+                  </li>
+                ))}
+              <li>
+                <Link
+                  href="/glossary"
+                  className="text-sm font-medium uppercase tracking-[0.2em] text-white/80 hover:text-white hover:underline"
+                >
+                  All glossaries
+                </Link>
+              </li>
+            </ul>
           </div>
-          <span className="text-sm font-medium uppercase tracking-[0.2em] text-white group-hover:underline">
-            See the word lists →
-          </span>
-        </Link>
+        )}
         {site.substack && (
           <div className="mt-16 grid gap-10 border-t border-navy/15 pt-12 md:grid-cols-2 md:items-center">
             <div>

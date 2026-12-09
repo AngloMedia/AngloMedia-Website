@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Category, Word } from "@/lib/wordlists";
 
-// Searchable word list with a practice mode that hides the meanings
+// Searchable glossary with a practice mode that hides the meanings
 // until the learner taps a word.
 export function WordStudy({ words, categories }: { words: Word[]; categories: Category[] }) {
   const [query, setQuery] = useState("");
