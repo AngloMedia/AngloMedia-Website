@@ -254,7 +254,7 @@ export default function HeritageDisputesPage() {
         <ZelligeField id="foot-tiles" className="absolute inset-0 h-full w-full opacity-90" />
         <div className="relative mx-auto max-w-3xl px-6 py-14">
           <div className="flex flex-wrap justify-center gap-4 p-8 shadow-lg" style={{ background: z.ivory }}>
-            <ButtonLink href="/blog">Read the articles</ButtonLink>
+            <ButtonLink href="https://kbarrettbilali.substack.com/p/two-neighbors-one-heritage-no-peace">Read the article</ButtonLink>
             <ButtonLink href="/glossary" variant="outline">
               All glossaries
             </ButtonLink>

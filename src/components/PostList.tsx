@@ -2,6 +2,11 @@ import Link from "next/link";
 import type { Post } from "@/lib/substack";
 import { getGlossaryForArticle } from "@/lib/wordlists";
 
+// Companion timeline pages, matched by the Substack article's slug.
+const timelines = [
+  { slug: "two-neighbors-one-heritage-no-peace", href: "/glossary/heritage-disputes" },
+];
+
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
@@ -14,6 +19,7 @@ export function PostList({ posts }: { posts: Post[] }) {
     <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => {
         const glossary = getGlossaryForArticle(post.link);
+        const timeline = timelines.find((t) => post.link.includes(t.slug));
         return (
           <div key={post.link}>
             <a href={post.link} className="group block">
@@ -24,7 +30,7 @@ export function PostList({ posts }: { posts: Post[] }) {
                   src={post.image}
                   alt=""
                   loading="lazy"
-                  className="aspect-[16/10] w-full border-b-4 border-red object-cover"
+                  className="aspect-[16/10] w-full border-b-4 border-red object-cover object-[center_15%]"
                 />
               )}
               <p className="mt-4 text-xs uppercase tracking-[0.2em] text-red">
@@ -41,6 +47,14 @@ export function PostList({ posts }: { posts: Post[] }) {
                 className="mt-4 inline-block text-sm font-medium uppercase tracking-[0.2em] text-red hover:text-red-dark"
               >
                 Glossary for this article →
+              </Link>
+            )}
+            {timeline && (
+              <Link
+                href={timeline.href}
+                className="mt-4 block text-sm font-medium uppercase tracking-[0.2em] text-red hover:text-red-dark"
+              >
+                Timeline for this article →
               </Link>
             )}
           </div>
